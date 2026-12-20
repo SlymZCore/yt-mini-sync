@@ -1,0 +1,102 @@
+{
+  "YTMS": {
+    "Title": "YouTube Mini Sync",
+    "Settings": {
+      "Controller": {
+        "Name": "Qui peut contrôler la lecture",
+        "Hint": "Détermine qui peut lancer, mettre en pause, changer de piste ou importer des playlists pour tout le monde.",
+        "GM": "MJ uniquement",
+        "Assistant": "MJ et Assistants",
+        "All": "Tout le monde"
+      },
+      "PlaybackEngine": {
+        "Name": "Moteur de lecture (sans pub)",
+        "Hint": "Auto privilégie un flux audio/vidéo direct via Piped/Invidious (0 pub YouTube) et bascule vers YouTube No-Cookie si indisponible.",
+        "Auto": "Auto (Sans pub prioritaire, repli No-Cookie)",
+        "Direct": "Flux direct sans pub uniquement (Piped/Invidious)",
+        "YouTube": "YouTube No-Cookie uniquement"
+      },
+      "ApiKey": {
+        "Name": "Clé API YouTube Data v3 (optionnel)",
+        "Hint": "Améliore la rapidité et la fiabilité de la recherche et de l'import de playlists. Sans clé, le module utilise automatiquement des instances Piped/Invidious."
+      },
+      "CustomInstance": {
+        "Name": "Instance Piped/Invidious personnalisée (optionnel)",
+        "Hint": "URL d'une instance dédiée (ex. https://pipedapi.kavin.rocks ou https://inv.nadeko.net). Testée en priorité pour la recherche et la lecture sans pub."
+      }
+    },
+    "Keybindings": {
+      "Toggle": {
+        "Name": "Réduire / afficher le mini-lecteur",
+        "Hint": "Replie ou déplie la barre YouTube Mini Sync."
+      },
+      "PlayPause": {
+        "Name": "Lecture / Pause",
+        "Hint": "Met en pause ou reprend la lecture synchronisée."
+      }
+    },
+    "UI": {
+      "NoTrack": "Aucune piste",
+      "EnableAudio": "Activer l'audio",
+      "EnableAudioHint": "Cliquez pour autoriser la lecture synchronisée dans votre navigateur",
+      "Drag": "Déplacer le lecteur",
+      "Prev": "Piste précédente",
+      "Play": "Lecture",
+      "Pause": "Pause",
+      "Next": "Piste suivante",
+      "Mute": "Couper le son (local)",
+      "Unmute": "Rétablir le son (local)",
+      "Volume": "Volume local (indépendant par joueur)",
+      "ToggleVideo": "Afficher / masquer la vidéo",
+      "ToggleDrawer": "Recherche et playlists",
+      "Collapse": "Réduire en icône",
+      "Expand": "Ouvrir le mini-lecteur",
+      "TabSearch": "Recherche",
+      "TabPlaylists": "Playlists",
+      "SearchPlaceholder": "Rechercher sur YouTube...",
+      "SearchButton": "Chercher",
+      "SearchEmpty": "Tapez un mot-clé pour rechercher des vidéos.",
+      "SearchNoResults": "Aucun résultat trouvé.",
+      "Searching": "Recherche en cours...",
+      "PlayNow": "Lire maintenant",
+      "AddToPlaylist": "Ajouter à la playlist active",
+      "ImportPlaceholder": "Coller une URL vidéo, playlist ou ID...",
+      "ImportButton": "Importer",
+      "Importing": "Importation...",
+      "NewPlaylist": "Nouvelle playlist",
+      "NewPlaylistPrompt": "Nom de la nouvelle playlist :",
+      "NewPlaylistDefault": "Playlist",
+      "DeletePlaylist": "Supprimer cette playlist",
+      "DeletePlaylistConfirm": "Supprimer la playlist « {name} » ?",
+      "PlaylistEmpty": "Cette playlist est vide. Importez un lien ou ajoutez depuis la recherche.",
+      "RemoveTrack": "Retirer cette piste",
+      "LoopOff": "Répétition : désactivée",
+      "LoopAll": "Répétition : toute la playlist",
+      "LoopOne": "Répétition : piste actuelle",
+      "Shuffle": "Lecture aléatoire",
+      "Resync": "Resynchroniser",
+      "OpenSettings": "Paramètres du module",
+      "ReadOnly": "Lecture contrôlée par le MJ",
+      "EngineDirect": "Sans pub (Flux direct)",
+      "EngineYouTube": "YouTube No-Cookie",
+      "EngineIdle": "En attente",
+      "EngineLoading": "Chargement...",
+      "EngineError": "Flux indisponible",
+      "LiveSync": "Synchronisé",
+      "Seek": "Aller à une position"
+    },
+    "Notifications": {
+      "SearchError": "Impossible de rechercher pour le moment. Vérifiez votre connexion, une clé API YouTube ou une instance personnalisée.",
+      "InvalidUrl": "URL ou identifiant YouTube invalide.",
+      "ImportError": "Impossible d'importer ce lien. Les instances publiques sont peut-être surchargées ou la playlist est privée.",
+      "ImportedPlaylist": "Playlist « {name} » importée ({count} pistes).",
+      "ImportedTrack": "Piste ajoutée : {title}",
+      "AddedTrack": "Ajoutée à « {playlist} » : {title}",
+      "NoPermission": "Vous n'avez pas la permission de contrôler le lecteur.",
+      "Resynced": "Lecteur resynchronisé.",
+      "DirectUnavailable": "Aucun flux direct sans pub trouvé pour cette vidéo.",
+      "FallbackYouTube": "Flux direct indisponible — bascule vers YouTube No-Cookie.",
+      "AutoplayBlocked": "Lecture automatique bloquée par le navigateur. Cliquez sur « Activer l'audio »."
+    }
+  }
+}

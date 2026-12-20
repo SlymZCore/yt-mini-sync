@@ -1,0 +1,102 @@
+{
+  "YTMS": {
+    "Title": "YouTube Mini Sync",
+    "Settings": {
+      "Controller": {
+        "Name": "Who can control playback",
+        "Hint": "Determines who can play, pause, skip tracks, or import playlists for everyone.",
+        "GM": "GM only",
+        "Assistant": "GM and Assistants",
+        "All": "Everyone"
+      },
+      "PlaybackEngine": {
+        "Name": "Playback engine (ad-free)",
+        "Hint": "Auto prefers a direct ad-free audio/video stream via Piped/Invidious and falls back to YouTube No-Cookie if unavailable.",
+        "Auto": "Auto (Ad-free first, No-Cookie fallback)",
+        "Direct": "Direct ad-free stream only (Piped/Invidious)",
+        "YouTube": "YouTube No-Cookie only"
+      },
+      "ApiKey": {
+        "Name": "YouTube Data API v3 Key (optional)",
+        "Hint": "Improves search and playlist import speed and reliability. Without a key, the module uses Piped/Invidious instances automatically."
+      },
+      "CustomInstance": {
+        "Name": "Custom Piped/Invidious instance (optional)",
+        "Hint": "URL of a dedicated instance (e.g. https://pipedapi.kavin.rocks or https://inv.nadeko.net). Tried first for search and ad-free streams."
+      }
+    },
+    "Keybindings": {
+      "Toggle": {
+        "Name": "Collapse / expand mini-player",
+        "Hint": "Toggles the YouTube Mini Sync bar."
+      },
+      "PlayPause": {
+        "Name": "Play / Pause",
+        "Hint": "Pauses or resumes synchronized playback."
+      }
+    },
+    "UI": {
+      "NoTrack": "No track",
+      "EnableAudio": "Enable audio",
+      "EnableAudioHint": "Click to allow synchronized playback in your browser",
+      "Drag": "Move player",
+      "Prev": "Previous track",
+      "Play": "Play",
+      "Pause": "Pause",
+      "Next": "Next track",
+      "Mute": "Mute (local)",
+      "Unmute": "Unmute (local)",
+      "Volume": "Local volume (independent per player)",
+      "ToggleVideo": "Show / hide video",
+      "ToggleDrawer": "Search and playlists",
+      "Collapse": "Collapse to icon",
+      "Expand": "Open mini-player",
+      "TabSearch": "Search",
+      "TabPlaylists": "Playlists",
+      "SearchPlaceholder": "Search YouTube...",
+      "SearchButton": "Search",
+      "SearchEmpty": "Enter keywords to search for videos.",
+      "SearchNoResults": "No results found.",
+      "Searching": "Searching...",
+      "PlayNow": "Play now",
+      "AddToPlaylist": "Add to active playlist",
+      "ImportPlaceholder": "Paste a video URL, playlist URL, or ID...",
+      "ImportButton": "Import",
+      "Importing": "Importing...",
+      "NewPlaylist": "New playlist",
+      "NewPlaylistPrompt": "New playlist name:",
+      "NewPlaylistDefault": "Playlist",
+      "DeletePlaylist": "Delete this playlist",
+      "DeletePlaylistConfirm": "Delete playlist \"{name}\"?",
+      "PlaylistEmpty": "This playlist is empty. Import a URL or add tracks from search.",
+      "RemoveTrack": "Remove track",
+      "LoopOff": "Loop: off",
+      "LoopAll": "Loop: playlist",
+      "LoopOne": "Loop: single track",
+      "Shuffle": "Shuffle",
+      "Resync": "Resync",
+      "OpenSettings": "Module settings",
+      "ReadOnly": "Playback controlled by GM",
+      "EngineDirect": "Ad-free (Direct stream)",
+      "EngineYouTube": "YouTube No-Cookie",
+      "EngineIdle": "Idle",
+      "EngineLoading": "Loading...",
+      "EngineError": "Stream unavailable",
+      "LiveSync": "Synced",
+      "Seek": "Seek position"
+    },
+    "Notifications": {
+      "SearchError": "Search failed right now. Check your connection, a YouTube API key, or a custom instance.",
+      "InvalidUrl": "Invalid YouTube URL or video ID.",
+      "ImportError": "Unable to import this link. Public instances may be busy or the playlist is private.",
+      "ImportedPlaylist": "Imported playlist \"{name}\" ({count} tracks).",
+      "ImportedTrack": "Added track: {title}",
+      "AddedTrack": "Added to \"{playlist}\": {title}",
+      "NoPermission": "You do not have permission to control playback.",
+      "Resynced": "Player resynchronized.",
+      "DirectUnavailable": "No direct ad-free stream found for this video.",
+      "FallbackYouTube": "Direct stream unavailable — falling back to YouTube No-Cookie.",
+      "AutoplayBlocked": "Autoplay blocked by browser. Click \"Enable audio\"."
+    }
+  }
+}
