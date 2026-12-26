@@ -120,6 +120,9 @@ export class MiniPlayerUI {
         <div class="ytms-drawer-footer">
           <span class="ytms-engine-badge" data-role="engineBadge"></span>
           <div class="ytms-footer-actions">
+            <button type="button" class="ytms-icon-btn" data-action="cycle-theme" data-role="themeBtn" title="">
+              <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
             <button type="button" class="ytms-icon-btn" data-action="resync" title="${esc(t("YTMS.UI.Resync"))}">
               <i class="fa-solid fa-rotate"></i>
             </button>
@@ -131,6 +134,7 @@ export class MiniPlayerUI {
       </div>
 
       <button type="button" class="ytms-fab" data-action="expand" title="${esc(t("YTMS.UI.Expand"))}" style="display:none;">
+        <span class="ytms-fab-seed" data-role="fabSeed" aria-hidden="true"></span>
         <i class="fa-solid fa-music"></i>
         <span class="ytms-fab-dot" data-role="fabDot"></span>
       </button>
@@ -146,49 +150,63 @@ export class MiniPlayerUI {
       </div>
 
       <div class="ytms-pill" data-role="pill">
-        <div class="ytms-drag-handle" data-role="dragHandle" title="${esc(t("YTMS.UI.Drag"))}">
-          <span class="ytms-status-dot" data-role="statusDot"></span>
+        <div class="ytms-theme-chrome" aria-hidden="true">
+          <span class="ytms-deco-left"></span>
+          <span class="ytms-deco-right"></span>
+          <span class="ytms-deco-frame"></span>
         </div>
 
-        <div class="ytms-controls" data-role="controls">
-          <button type="button" class="ytms-icon-btn" data-action="prev" title="${esc(t("YTMS.UI.Prev"))}">
-            <i class="fa-solid fa-backward-step"></i>
-          </button>
-          <button type="button" class="ytms-icon-btn ytms-play-btn" data-action="play-pause" data-role="playBtn" title="${esc(t("YTMS.UI.Play"))}">
-            <i class="fa-solid fa-play"></i>
-          </button>
-          <button type="button" class="ytms-icon-btn" data-action="next" title="${esc(t("YTMS.UI.Next"))}">
-            <i class="fa-solid fa-forward-step"></i>
-          </button>
+        <div class="ytms-rsi-header" aria-hidden="true">
+          <span class="ytms-rsi-id">RSI // MFD-AUD 04</span>
+          <span class="ytms-rsi-ticks"></span>
+          <span class="ytms-rsi-tag">SYNC</span>
         </div>
 
-        <div class="ytms-track-info" data-action="toggle-drawer" title="${esc(t("YTMS.UI.ToggleDrawer"))}">
-          <div class="ytms-track-title" data-role="trackTitle">${esc(t("YTMS.UI.NoTrack"))}</div>
-          <div class="ytms-track-meta">
-            <span data-role="timeLabel">0:00 / 0:00</span>
+        <div class="ytms-pill-row">
+          <div class="ytms-drag-handle" data-role="dragHandle" title="${esc(t("YTMS.UI.Drag"))}">
+            <span class="ytms-status-dot" data-role="statusDot"></span>
           </div>
-        </div>
 
-        <button type="button" class="ytms-unlock-btn" data-action="unlock-audio" data-role="unlockBtn" style="display:none;" title="${esc(t("YTMS.UI.EnableAudioHint"))}">
-          <i class="fa-solid fa-volume-high"></i> ${esc(t("YTMS.UI.EnableAudio"))}
-        </button>
+          <div class="ytms-controls" data-role="controls">
+            <button type="button" class="ytms-icon-btn" data-action="prev" title="${esc(t("YTMS.UI.Prev"))}">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <button type="button" class="ytms-icon-btn ytms-play-btn" data-action="play-pause" data-role="playBtn" title="${esc(t("YTMS.UI.Play"))}">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button type="button" class="ytms-icon-btn" data-action="next" title="${esc(t("YTMS.UI.Next"))}">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+          </div>
 
-        <div class="ytms-volume-wrap" title="${esc(t("YTMS.UI.Volume"))}">
-          <button type="button" class="ytms-icon-btn" data-action="mute" data-role="muteBtn" title="${esc(t("YTMS.UI.Mute"))}">
-            <i class="fa-solid fa-volume-high"></i>
-          </button>
-        </div>
+          <div class="ytms-track-info" data-action="toggle-drawer" title="${esc(t("YTMS.UI.ToggleDrawer"))}">
+            <div class="ytms-track-title" data-role="trackTitle">${esc(t("YTMS.UI.NoTrack"))}</div>
+            <div class="ytms-track-meta">
+              <span data-role="timeLabel">0:00 / 0:00</span>
+            </div>
+          </div>
 
-        <div class="ytms-right-actions">
-          <button type="button" class="ytms-icon-btn" data-action="toggle-video" data-role="videoBtn" title="${esc(t("YTMS.UI.ToggleVideo"))}">
-            <i class="fa-solid fa-tv"></i>
+          <button type="button" class="ytms-unlock-btn" data-action="unlock-audio" data-role="unlockBtn" style="display:none;" title="${esc(t("YTMS.UI.EnableAudioHint"))}">
+            <i class="fa-solid fa-volume-high"></i> ${esc(t("YTMS.UI.EnableAudio"))}
           </button>
-          <button type="button" class="ytms-icon-btn" data-action="toggle-drawer" data-role="drawerBtn" title="${esc(t("YTMS.UI.ToggleDrawer"))}">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-          <button type="button" class="ytms-icon-btn" data-action="collapse" title="${esc(t("YTMS.UI.Collapse"))}">
-            <i class="fa-solid fa-minus"></i>
-          </button>
+
+          <div class="ytms-volume-wrap" title="${esc(t("YTMS.UI.Volume"))}">
+            <button type="button" class="ytms-icon-btn" data-action="mute" data-role="muteBtn" title="${esc(t("YTMS.UI.Mute"))}">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
+
+          <div class="ytms-right-actions">
+            <button type="button" class="ytms-icon-btn" data-action="toggle-video" data-role="videoBtn" title="${esc(t("YTMS.UI.ToggleVideo"))}">
+              <i class="fa-solid fa-tv"></i>
+            </button>
+            <button type="button" class="ytms-icon-btn" data-action="toggle-drawer" data-role="drawerBtn" title="${esc(t("YTMS.UI.ToggleDrawer"))}">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button type="button" class="ytms-icon-btn" data-action="collapse" title="${esc(t("YTMS.UI.Collapse"))}">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+          </div>
         </div>
 
         <div class="ytms-seek-bar" data-role="seekBar" title="${esc(t("YTMS.UI.Seek"))}">
@@ -232,6 +250,7 @@ export class MiniPlayerUI {
     this._bindEvents();
     this._syncUIFromState();
     this._updateVolumeUI();
+    this._applyTheme();
     this._updateVideoVisibility();
     this._updateCollapsedUI();
     this._setActiveTab(this.uiState.activeTab || "search", false);
@@ -465,6 +484,16 @@ export class MiniPlayerUI {
       case "resync":
         this.sync.resync();
         break;
+      case "cycle-theme": {
+        const order = ["default", "arcane", "parchment", "rsi"];
+        const current = this._getTheme();
+        const next = order[(order.indexOf(current) + 1) % order.length];
+        await game.settings.set(MODULE_ID, "theme", next);
+        this._applyTheme();
+        const label = this._getThemeLabel(next);
+        ui.notifications?.info(t("YTMS.Notifications.AnimationChanged", { style: label }));
+        break;
+      }
       case "settings":
         game.settings.sheet.render(true);
         break;
@@ -577,9 +606,76 @@ export class MiniPlayerUI {
     }
   }
 
+  _getTheme() {
+    try {
+      const val = game.settings.get(MODULE_ID, "theme");
+      return ["default", "arcane", "parchment", "rsi"].includes(val) ? val : "default";
+    } catch {
+      return "default";
+    }
+  }
+
+  _getThemeLabel(theme = this._getTheme()) {
+    const keyMap = {
+      default: "YTMS.Settings.Theme.Default",
+      arcane: "YTMS.Settings.Theme.Arcane",
+      parchment: "YTMS.Settings.Theme.Parchment",
+      rsi: "YTMS.Settings.Theme.RSI"
+    };
+    return t(keyMap[theme] || keyMap.default);
+  }
+
+  _areAnimationsEnabled() {
+    try {
+      return game.settings.get(MODULE_ID, "enableAnimations") !== false;
+    } catch {
+      return true;
+    }
+  }
+
+  _applyTheme() {
+    if (!this.root) return;
+    const theme = this._getTheme();
+    this.root.dataset.theme = theme;
+
+    const btn = this.root.querySelector('[data-role="themeBtn"]');
+    if (btn) {
+      const iconMap = {
+        default: "fa-circle-half-stroke",
+        arcane: "fa-fire",
+        parchment: "fa-scroll",
+        rsi: "fa-rocket"
+      };
+      btn.innerHTML = `<i class="fa-solid ${iconMap[theme] || iconMap.default}"></i>`;
+      btn.title = t("YTMS.UI.CycleAnimation", { style: this._getThemeLabel(theme) });
+    }
+    this._clampAndApplyPosition(false);
+  }
+
+  _clearAnimClasses(el) {
+    if (!el) return;
+    el.style.clipPath = "";
+    el.style.removeProperty("--ytms-morph-dx");
+    el.style.removeProperty("--ytms-morph-dy");
+    el.classList.remove(
+      "ytms-anim-classic-in",
+      "ytms-anim-classic-out",
+      "ytms-anim-ignite",
+      "ytms-anim-ash",
+      "ytms-anim-parchment-in",
+      "ytms-anim-parchment-out",
+      "ytms-anim-rsi-in",
+      "ytms-anim-rsi-out",
+      "ytms-fab-morph",
+      "ytms-fab-emerge",
+      "ytms-fab-emerge-classic",
+      "ytms-fab-emerge-rsi"
+    );
+  }
+
   _restartClass(el, className) {
     if (!el) return;
-    el.classList.remove("ytms-anim-ignite", "ytms-anim-ash", "ytms-fab-emerge");
+    this._clearAnimClasses(el);
     void el.offsetWidth;
     el.classList.add(className);
   }
@@ -591,7 +687,10 @@ export class MiniPlayerUI {
     if (!pill || !fab) return;
 
     this._clearAnimTimers();
+    this.fx.cancelElement(pill);
     this.uiState.collapsed = next;
+    const runAnim = animate && this._areAnimationsEnabled();
+    const theme = this._getTheme();
 
     if (next) {
       // Hide volume flyout immediately
@@ -603,46 +702,98 @@ export class MiniPlayerUI {
       this.root.querySelector('[data-role="volFlyout"]')?.classList.remove("is-open");
 
       if (this.drawerOpen) {
-        this._setDrawerOpen(false, animate);
+        this._setDrawerOpen(false, runAnim);
       }
 
-      if (!animate) {
-        pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+      if (!runAnim) {
+        this._clearAnimClasses(pill);
+        this._clearAnimClasses(fab);
         this._updateCollapsedUI();
         this._clampAndApplyPosition(true);
         return;
       }
 
-      const rect = pill.getBoundingClientRect();
-      this._restartClass(pill, "ytms-anim-ash");
-      this.fx.ash(rect, { intensity: 1.15 });
+      const outMap = {
+        default: { cls: "ytms-anim-classic-out" },
+        arcane: { cls: "ytms-anim-ash" },
+        parchment: { cls: "ytms-anim-parchment-out" },
+        rsi: { cls: "ytms-anim-rsi-out" }
+      };
+      const cfg = outMap[theme] || outMap.default;
 
-      this._pillAnimTimer = setTimeout(() => {
-        this._pillAnimTimer = null;
+      // Capture the exact screen center of the left status dot before collapse
+      const statusDot = pill.querySelector('[data-role="statusDot"]');
+      const dotRect = statusDot?.getBoundingClientRect() || null;
+
+      this._restartClass(pill, cfg.cls);
+
+      const onComplete = () => {
         if (!this.uiState.collapsed || !this.root) return;
-        pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+        this._clearAnimClasses(pill);
         this._updateCollapsedUI();
-        this._restartClass(fab, "ytms-fab-emerge");
+        this._clampAndApplyPosition(true);
+
+        if (dotRect && dotRect.width > 0) {
+          const fabRect = fab.getBoundingClientRect();
+          const dx = (dotRect.left + dotRect.width * 0.5) - (fabRect.left + fabRect.width * 0.5);
+          const dy = (dotRect.top + dotRect.height * 0.5) - (fabRect.top + fabRect.height * 0.5);
+          fab.style.setProperty("--ytms-morph-dx", `${dx.toFixed(1)}px`);
+          fab.style.setProperty("--ytms-morph-dy", `${dy.toFixed(1)}px`);
+        } else {
+          fab.style.setProperty("--ytms-morph-dx", "0px");
+          fab.style.setProperty("--ytms-morph-dy", "0px");
+        }
+
+        fab.classList.remove("ytms-fab-morph");
+        void fab.offsetWidth;
+        fab.classList.add("ytms-fab-morph");
+
         this._fabAnimTimer = setTimeout(() => {
           this._fabAnimTimer = null;
-          fab.classList.remove("ytms-fab-emerge");
-        }, 440);
-        this._clampAndApplyPosition(true);
-      }, 480);
+          this._clearAnimClasses(fab);
+        }, 480);
+      };
+
+      if (theme === "parchment") {
+        this.fx.parchmentBurn(pill, { duration: 0.78, intensity: 1.1, onComplete });
+      } else if (theme === "rsi") {
+        this.fx.rsiShutdown(pill, { direction: "rl", endOffset: 36, duration: 0.48, intensity: 1.05, onComplete });
+      } else if (theme === "arcane") {
+        this.fx.ash(pill, { direction: "rl", endOffset: 36, duration: 0.58, intensity: 1.05, onComplete });
+      } else {
+        this.fx.classicOut(pill, { direction: "rl", endOffset: 36, duration: 0.28, onComplete });
+      }
     } else {
-      pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
-      fab.classList.remove("ytms-fab-emerge");
+      this._clearAnimClasses(pill);
+      this._clearAnimClasses(fab);
       this._updateCollapsedUI();
       this._clampAndApplyPosition(true);
 
-      if (animate) {
-        const rect = pill.getBoundingClientRect();
-        this._restartClass(pill, "ytms-anim-ignite");
-        this.fx.ignite(rect, { intensity: 1.1 });
-        this._pillAnimTimer = setTimeout(() => {
-          this._pillAnimTimer = null;
-          pill.classList.remove("ytms-anim-ignite");
-        }, 560);
+      if (runAnim) {
+        const inMap = {
+          default: { cls: "ytms-anim-classic-in" },
+          arcane: { cls: "ytms-anim-ignite" },
+          parchment: { cls: "ytms-anim-parchment-in" },
+          rsi: { cls: "ytms-anim-rsi-in" }
+        };
+        const cfg = inMap[theme] || inMap.default;
+
+        this._restartClass(pill, cfg.cls);
+
+        const onComplete = () => {
+          if (this.uiState.collapsed || !this.root) return;
+          this._clearAnimClasses(pill);
+        };
+
+        if (theme === "parchment") {
+          this.fx.parchmentUnroll(pill, { duration: 0.72, intensity: 1.05, onComplete });
+        } else if (theme === "rsi") {
+          this.fx.rsiBoot(pill, { direction: "lr", startOffset: 36, duration: 0.54, intensity: 1.05, onComplete });
+        } else if (theme === "arcane") {
+          this.fx.ignite(pill, { direction: "lr", startOffset: 36, duration: 0.6, intensity: 1.05, onComplete });
+        } else {
+          this.fx.classicIn(pill, { direction: "lr", startOffset: 36, duration: 0.34, onComplete });
+        }
       }
     }
   }
@@ -657,43 +808,79 @@ export class MiniPlayerUI {
       clearTimeout(this._drawerAnimTimer);
       this._drawerAnimTimer = null;
     }
+    this.fx.cancelElement(drawer);
 
     this.drawerOpen = next;
     btn.classList.toggle("is-active", next);
+    const runAnim = animate && this._areAnimationsEnabled();
+    const theme = this._getTheme();
+    const openUp = this.root.classList.contains("ytms-open-up");
 
     if (next) {
       drawer.style.display = "flex";
-      drawer.classList.remove("ytms-anim-ash");
+      this._clearAnimClasses(drawer);
       this._clampAndApplyPosition(false);
 
-      if (animate) {
-        const rect = drawer.getBoundingClientRect();
-        this._restartClass(drawer, "ytms-anim-ignite");
-        this.fx.ignite(rect, { intensity: 1.25 });
-        this._drawerAnimTimer = setTimeout(() => {
-          this._drawerAnimTimer = null;
-          drawer.classList.remove("ytms-anim-ignite");
-        }, 560);
-      } else {
-        drawer.classList.remove("ytms-anim-ignite");
+      if (runAnim) {
+        const dir = openUp ? "bt" : "tb";
+        const inMap = {
+          default: { cls: "ytms-anim-classic-in" },
+          arcane: { cls: "ytms-anim-ignite" },
+          parchment: { cls: "ytms-anim-parchment-in" },
+          rsi: { cls: "ytms-anim-rsi-in" }
+        };
+        const cfg = inMap[theme] || inMap.default;
+
+        this._restartClass(drawer, cfg.cls);
+
+        const onComplete = () => {
+          if (!this.drawerOpen || !this.root) return;
+          this._clearAnimClasses(drawer);
+        };
+
+        if (theme === "parchment") {
+          this.fx.parchmentUnroll(drawer, { duration: 0.64, intensity: 1.05, onComplete });
+        } else if (theme === "rsi") {
+          this.fx.rsiBoot(drawer, { direction: dir, startOffset: 0, duration: 0.5, intensity: 1.0, onComplete });
+        } else if (theme === "arcane") {
+          this.fx.ignite(drawer, { direction: dir, startOffset: 0, duration: 0.54, intensity: 1.0, onComplete });
+        } else {
+          this.fx.classicIn(drawer, { direction: dir, startOffset: 0, duration: 0.3, onComplete });
+        }
       }
     } else {
-      if (!animate || drawer.style.display === "none") {
-        drawer.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+      if (!runAnim || drawer.style.display === "none") {
+        this._clearAnimClasses(drawer);
         drawer.style.display = "none";
         return;
       }
 
-      const rect = drawer.getBoundingClientRect();
-      this._restartClass(drawer, "ytms-anim-ash");
-      this.fx.ash(rect, { intensity: 1.3 });
+      const dir = openUp ? "tb" : "bt";
+      const outMap = {
+        default: { cls: "ytms-anim-classic-out" },
+        arcane: { cls: "ytms-anim-ash" },
+        parchment: { cls: "ytms-anim-parchment-out" },
+        rsi: { cls: "ytms-anim-rsi-out" }
+      };
+      const cfg = outMap[theme] || outMap.default;
 
-      this._drawerAnimTimer = setTimeout(() => {
-        this._drawerAnimTimer = null;
+      this._restartClass(drawer, cfg.cls);
+
+      const onComplete = () => {
         if (this.drawerOpen || !this.root) return;
         drawer.style.display = "none";
-        drawer.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
-      }, 480);
+        this._clearAnimClasses(drawer);
+      };
+
+      if (theme === "parchment") {
+        this.fx.parchmentBurn(drawer, { duration: 0.68, intensity: 1.1, onComplete });
+      } else if (theme === "rsi") {
+        this.fx.rsiShutdown(drawer, { direction: dir, endOffset: 0, duration: 0.46, intensity: 1.0, onComplete });
+      } else if (theme === "arcane") {
+        this.fx.ash(drawer, { direction: dir, endOffset: 0, duration: 0.52, intensity: 1.0, onComplete });
+      } else {
+        this.fx.classicOut(drawer, { direction: dir, endOffset: 0, duration: 0.26, onComplete });
+      }
     }
   }
 
@@ -784,8 +971,10 @@ export class MiniPlayerUI {
 
     const statusDot = this.root.querySelector('[data-role="statusDot"]');
     const fabDot = this.root.querySelector('[data-role="fabDot"]');
+    const fabSeed = this.root.querySelector('[data-role="fabSeed"]');
     statusDot.classList.toggle("is-playing", Boolean(s.isPlaying));
     fabDot.classList.toggle("is-playing", Boolean(s.isPlaying));
+    fabSeed?.classList.toggle("is-playing", Boolean(s.isPlaying));
 
     const shuffleBtn = this.root.querySelector('[data-role="shuffleBtn"]');
     shuffleBtn.classList.toggle("is-active", Boolean(s.shuffle));

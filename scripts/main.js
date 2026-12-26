@@ -70,6 +70,33 @@ Hooks.once("init", () => {
     default: ""
   });
 
+  game.settings.register(MODULE_ID, "theme", {
+    name: "YTMS.Settings.Theme.Name",
+    hint: "YTMS.Settings.Theme.Hint",
+    scope: "client",
+    config: true,
+    type: String,
+    choices: {
+      default: "YTMS.Settings.Theme.Default",
+      arcane: "YTMS.Settings.Theme.Arcane",
+      parchment: "YTMS.Settings.Theme.Parchment",
+      rsi: "YTMS.Settings.Theme.RSI"
+    },
+    default: "default",
+    onChange: () => {
+      uiPlayer?._applyTheme();
+    }
+  });
+
+  game.settings.register(MODULE_ID, "enableAnimations", {
+    name: "YTMS.Settings.EnableAnimations.Name",
+    hint: "YTMS.Settings.EnableAnimations.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
   game.settings.register(MODULE_ID, "playbackState", {
     scope: "world",
     config: false,

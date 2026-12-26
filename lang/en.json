@@ -23,6 +23,18 @@
       "CustomInstance": {
         "Name": "Custom Piped/Invidious instance (optional)",
         "Hint": "URL of a dedicated instance (e.g. https://pipedapi.kavin.rocks or https://inv.nadeko.net). Tried first for search and ad-free streams."
+      },
+      "Theme": {
+        "Name": "Player style (theme & animation)",
+        "Hint": "Choose the complete look of the mini-player and its matching animation (per-client setting).",
+        "Default": "Classic (Modern dark)",
+        "Arcane": "Arcane (Piltover / Zaun)",
+        "Parchment": "Parchment (Grimoire)",
+        "RSI": "RSI Hologram (Star Citizen)"
+      },
+      "EnableAnimations": {
+        "Name": "Enable animations",
+        "Hint": "Toggles expand/collapse animations for the selected theme."
       }
     },
     "Keybindings": {
@@ -75,6 +87,7 @@
       "LoopOne": "Loop: single track",
       "Shuffle": "Shuffle",
       "Resync": "Resync",
+      "CycleAnimation": "Player style: {style} (click to switch)",
       "OpenSettings": "Module settings",
       "ReadOnly": "Playback controlled by GM",
       "EngineDirect": "Ad-free (Direct stream)",
@@ -94,6 +107,7 @@
       "AddedTrack": "Added to \"{playlist}\": {title}",
       "NoPermission": "You do not have permission to control playback.",
       "Resynced": "Player resynchronized.",
+      "AnimationChanged": "Player style: {style}",
       "DirectUnavailable": "No direct ad-free stream found for this video.",
       "FallbackYouTube": "Direct stream unavailable — falling back to YouTube No-Cookie.",
       "AutoplayBlocked": "Autoplay blocked by browser. Click \"Enable audio\"."

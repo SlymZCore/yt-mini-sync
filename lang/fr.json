@@ -23,6 +23,18 @@
       "CustomInstance": {
         "Name": "Instance Piped/Invidious personnalisée (optionnel)",
         "Hint": "URL d'une instance dédiée (ex. https://pipedapi.kavin.rocks ou https://inv.nadeko.net). Testée en priorité pour la recherche et la lecture sans pub."
+      },
+      "Theme": {
+        "Name": "Style du lecteur (thème & animation)",
+        "Hint": "Choisissez l'apparence complète du mini-lecteur et son animation associée (réglage personnel par joueur).",
+        "Default": "Classique (Moderne sombre)",
+        "Arcane": "Arcane (Piltover / Zaun)",
+        "Parchment": "Parchemin (Grimoire)",
+        "RSI": "RSI Hologramme (Star Citizen)"
+      },
+      "EnableAnimations": {
+        "Name": "Activer les animations",
+        "Hint": "Active ou désactive les animations d'ouverture/réduction du thème sélectionné."
       }
     },
     "Keybindings": {
@@ -75,6 +87,7 @@
       "LoopOne": "Répétition : piste actuelle",
       "Shuffle": "Lecture aléatoire",
       "Resync": "Resynchroniser",
+      "CycleAnimation": "Style du lecteur : {style} (cliquer pour changer)",
       "OpenSettings": "Paramètres du module",
       "ReadOnly": "Lecture contrôlée par le MJ",
       "EngineDirect": "Sans pub (Flux direct)",
@@ -94,6 +107,7 @@
       "AddedTrack": "Ajoutée à « {playlist} » : {title}",
       "NoPermission": "Vous n'avez pas la permission de contrôler le lecteur.",
       "Resynced": "Lecteur resynchronisé.",
+      "AnimationChanged": "Style du lecteur : {style}",
       "DirectUnavailable": "Aucun flux direct sans pub trouvé pour cette vidéo.",
       "FallbackYouTube": "Flux direct indisponible — bascule vers YouTube No-Cookie.",
       "AutoplayBlocked": "Lecture automatique bloquée par le navigateur. Cliquez sur « Activer l'audio »."
