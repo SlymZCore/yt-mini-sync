@@ -1,4 +1,5 @@
 import { DEFAULT_UI_STATE, MODULE_ID, clamp, formatTime } from "./constants.js";
+import { FireAshFX } from "./fx-fire-ash.js";
 import { importPlaylist, searchVideos } from "./youtube-api.js";
 
 function esc(str) {
@@ -34,6 +35,10 @@ export class MiniPlayerUI {
     this._dragState = null;
     this._volHideTimer = null;
     this._volDragging = false;
+    this._pillAnimTimer = null;
+    this._drawerAnimTimer = null;
+    this._fabAnimTimer = null;
+    this.fx = new FireAshFX();
     this._onVolPointerUp = () => {
       if (!this._volDragging) return;
       this._volDragging = false;
@@ -446,20 +451,13 @@ export class MiniPlayerUI {
         this._saveUiState();
         break;
       case "toggle-drawer":
-        this.drawerOpen = !this.drawerOpen;
-        this._updateDrawerVisibility();
+        this._setDrawerOpen(!this.drawerOpen, true);
         break;
       case "collapse":
-        this.uiState.collapsed = true;
-        this.drawerOpen = false;
-        this._updateDrawerVisibility();
-        this._updateCollapsedUI();
-        this._clampAndApplyPosition(true);
+        this._setCollapsed(true, true);
         break;
       case "expand":
-        this.uiState.collapsed = false;
-        this._updateCollapsedUI();
-        this._clampAndApplyPosition(true);
+        this._setCollapsed(false, true);
         break;
       case "unlock-audio":
         this.engine.retryGestureResume();
@@ -565,13 +563,138 @@ export class MiniPlayerUI {
   }
 
   toggleCollapse() {
-    this.uiState.collapsed = !this.uiState.collapsed;
-    if (this.uiState.collapsed) {
-      this.drawerOpen = false;
-      this._updateDrawerVisibility();
+    this._setCollapsed(!this.uiState.collapsed, true);
+  }
+
+  _clearAnimTimers() {
+    if (this._pillAnimTimer) {
+      clearTimeout(this._pillAnimTimer);
+      this._pillAnimTimer = null;
     }
-    this._updateCollapsedUI();
-    this._clampAndApplyPosition(true);
+    if (this._fabAnimTimer) {
+      clearTimeout(this._fabAnimTimer);
+      this._fabAnimTimer = null;
+    }
+  }
+
+  _restartClass(el, className) {
+    if (!el) return;
+    el.classList.remove("ytms-anim-ignite", "ytms-anim-ash", "ytms-fab-emerge");
+    void el.offsetWidth;
+    el.classList.add(className);
+  }
+
+  _setCollapsed(collapsed, animate = true) {
+    const next = Boolean(collapsed);
+    const pill = this.root?.querySelector('[data-role="pill"]');
+    const fab = this.root?.querySelector(".ytms-fab");
+    if (!pill || !fab) return;
+
+    this._clearAnimTimers();
+    this.uiState.collapsed = next;
+
+    if (next) {
+      // Hide volume flyout immediately
+      if (this._volHideTimer) {
+        clearTimeout(this._volHideTimer);
+        this._volHideTimer = null;
+      }
+      this._volDragging = false;
+      this.root.querySelector('[data-role="volFlyout"]')?.classList.remove("is-open");
+
+      if (this.drawerOpen) {
+        this._setDrawerOpen(false, animate);
+      }
+
+      if (!animate) {
+        pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+        this._updateCollapsedUI();
+        this._clampAndApplyPosition(true);
+        return;
+      }
+
+      const rect = pill.getBoundingClientRect();
+      this._restartClass(pill, "ytms-anim-ash");
+      this.fx.ash(rect, { intensity: 1.15 });
+
+      this._pillAnimTimer = setTimeout(() => {
+        this._pillAnimTimer = null;
+        if (!this.uiState.collapsed || !this.root) return;
+        pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+        this._updateCollapsedUI();
+        this._restartClass(fab, "ytms-fab-emerge");
+        this._fabAnimTimer = setTimeout(() => {
+          this._fabAnimTimer = null;
+          fab.classList.remove("ytms-fab-emerge");
+        }, 440);
+        this._clampAndApplyPosition(true);
+      }, 480);
+    } else {
+      pill.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+      fab.classList.remove("ytms-fab-emerge");
+      this._updateCollapsedUI();
+      this._clampAndApplyPosition(true);
+
+      if (animate) {
+        const rect = pill.getBoundingClientRect();
+        this._restartClass(pill, "ytms-anim-ignite");
+        this.fx.ignite(rect, { intensity: 1.1 });
+        this._pillAnimTimer = setTimeout(() => {
+          this._pillAnimTimer = null;
+          pill.classList.remove("ytms-anim-ignite");
+        }, 560);
+      }
+    }
+  }
+
+  _setDrawerOpen(open, animate = true) {
+    const next = Boolean(open) && !this.uiState.collapsed;
+    const drawer = this.root?.querySelector('[data-role="drawer"]');
+    const btn = this.root?.querySelector('[data-role="drawerBtn"]');
+    if (!drawer || !btn) return;
+
+    if (this._drawerAnimTimer) {
+      clearTimeout(this._drawerAnimTimer);
+      this._drawerAnimTimer = null;
+    }
+
+    this.drawerOpen = next;
+    btn.classList.toggle("is-active", next);
+
+    if (next) {
+      drawer.style.display = "flex";
+      drawer.classList.remove("ytms-anim-ash");
+      this._clampAndApplyPosition(false);
+
+      if (animate) {
+        const rect = drawer.getBoundingClientRect();
+        this._restartClass(drawer, "ytms-anim-ignite");
+        this.fx.ignite(rect, { intensity: 1.25 });
+        this._drawerAnimTimer = setTimeout(() => {
+          this._drawerAnimTimer = null;
+          drawer.classList.remove("ytms-anim-ignite");
+        }, 560);
+      } else {
+        drawer.classList.remove("ytms-anim-ignite");
+      }
+    } else {
+      if (!animate || drawer.style.display === "none") {
+        drawer.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+        drawer.style.display = "none";
+        return;
+      }
+
+      const rect = drawer.getBoundingClientRect();
+      this._restartClass(drawer, "ytms-anim-ash");
+      this.fx.ash(rect, { intensity: 1.3 });
+
+      this._drawerAnimTimer = setTimeout(() => {
+        this._drawerAnimTimer = null;
+        if (this.drawerOpen || !this.root) return;
+        drawer.style.display = "none";
+        drawer.classList.remove("ytms-anim-ignite", "ytms-anim-ash");
+      }, 480);
+    }
   }
 
   _showVolume() {
@@ -884,10 +1007,16 @@ export class MiniPlayerUI {
   }
 
   destroy() {
+    this._clearAnimTimers();
+    if (this._drawerAnimTimer) {
+      clearTimeout(this._drawerAnimTimer);
+      this._drawerAnimTimer = null;
+    }
     if (this._volHideTimer) {
       clearTimeout(this._volHideTimer);
       this._volHideTimer = null;
     }
+    this.fx?.destroy();
     window.removeEventListener("pointerup", this._onVolPointerUp);
     window.removeEventListener("pointercancel", this._onVolPointerUp);
     window.removeEventListener("resize", this._onResize);

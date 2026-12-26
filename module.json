@@ -2,7 +2,7 @@
   "id": "yt-mini-sync",
   "title": "YouTube Mini Sync",
   "description": "Mini-lecteur YouTube ultra-compact synchronisé entre tous les joueurs (lecture/position uniquement, volume individuel), avec recherche directe, import de playlists et lecture sans pub (flux direct Piped/Invidious + repli YouTube No-Cookie).",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "SlymZCore",
@@ -37,5 +37,5 @@
   ],
   "url": "https://github.com/SlymZCore/yt-mini-sync",
   "manifest": "https://github.com/SlymZCore/yt-mini-sync/releases/latest/download/module.json",
-  "download": "https://github.com/SlymZCore/yt-mini-sync/releases/download/v1.0.0/yt-mini-sync.zip"
+  "download": "https://github.com/SlymZCore/yt-mini-sync/releases/download/v1.1.0/yt-mini-sync.zip"
 }
