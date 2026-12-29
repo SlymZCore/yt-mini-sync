@@ -8,6 +8,7 @@ Mini-lecteur YouTube ultra-compact et synchronisé pour **Foundry VTT (v13 & v14
 - **Volume indépendant par joueur** : icône volume/muet dans la barre déployant au survol une **grande barre de volume pleine largeur** (non synchronisée entre les joueurs).
 - **Synchronisation automatique à l'arrivée** : piste, lecture/pause et position synchronisées via sockets Foundry (`module.yt-mini-sync`), correction périodique de dérive et bouton **Activer l'audio** si l'autoplay est bloqué.
 - **Recherche directe & import de playlists** : tiroir extensible (onglets **Recherche** et **Playlists**) compatible URLs vidéo/playlist/ID bruts, avec création/suppression de playlists, lecture aléatoire et répétition (`off` / `playlist` / `piste`).
+- **Import depuis Youtube Player Widget (theripper93)** : le bouton dédié de l'onglet **Playlists** récupère les playlists et la bibliothèque sonore enregistrées dans le monde, même si l'ancien module est désactivé ou désinstallé. Pour un autre monde, chargez son export `playlists.json`. Une playlist du même nom est complétée sans doublon.
 - **4 styles complets (interface + animation assortie)**, changeables par joueur en un clic depuis le tiroir :
   - **Classique** : capsule moderne en verre sombre avec déploiement fluide suivant les courbes.
   - **Arcane (Piltover / Zaun)** : instrument Art-Déco en laiton biseauté, bouton lecture en losange, embrasement 2D cel-shaded façon Fortiche et disparition en cendre.

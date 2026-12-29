@@ -89,7 +89,7 @@ function isDirectStreamCompatible(mimeType = "") {
   return can === "probably" || can === "maybe";
 }
 
-function normalizeTrack(raw = {}) {
+export function normalizeTrack(raw = {}) {
   const videoId = String(raw.videoId || "").trim();
   if (!VIDEO_ID_RE.test(videoId)) return null;
   return {

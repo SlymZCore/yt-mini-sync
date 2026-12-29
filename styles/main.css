@@ -510,6 +510,22 @@
   background: #dc2626;
 }
 
+/* Import dialog (rendered outside .ytms-root) */
+.ytms-ripper-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ytms-ripper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
 .ytms-playlist-bar {
   display: flex;
   align-items: center;

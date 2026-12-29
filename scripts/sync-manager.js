@@ -460,6 +460,33 @@ export class SyncManager {
     return target;
   }
 
+  /**
+   * Import several playlists at once. A playlist whose name already exists is completed
+   * with its missing tracks, so running the same import twice never creates duplicates.
+   */
+  async importPlaylists(incoming) {
+    if (!this._ensurePermission() || !incoming?.length) return null;
+    const lists = clone(this.playlists.lists);
+    let activeId = null;
+    let added = 0;
+
+    for (const { name, tracks } of incoming) {
+      let target = lists.find((l) => l.name.trim().toLowerCase() === name.trim().toLowerCase());
+      if (!target) {
+        target = { id: makeId("pl"), name, tracks: [] };
+        lists.push(target);
+      }
+      const known = new Set(target.tracks.map((t) => t.videoId));
+      const missing = tracks.filter((t) => !known.has(t.videoId));
+      target.tracks.push(...missing);
+      added += missing.length;
+      activeId ??= target.id;
+    }
+
+    if (added) await this._commitPlaylists({ activeId, lists });
+    return { added };
+  }
+
   async removeTrackFromActive(index) {
     if (!this._ensurePermission()) return;
     const lists = clone(this.playlists.lists);

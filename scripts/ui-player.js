@@ -1,5 +1,6 @@
 import { DEFAULT_UI_STATE, MODULE_ID, clamp, formatTime } from "./constants.js";
 import { FireAshFX } from "./fx-fire-ash.js";
+import { convertRipperPlaylists, readRipperWorldLists } from "./ripper-import.js";
 import { importPlaylist, searchVideos } from "./youtube-api.js";
 
 function esc(str) {
@@ -97,6 +98,9 @@ export class MiniPlayerUI {
             <input type="text" class="ytms-input" data-role="importInput" placeholder="${esc(t("YTMS.UI.ImportPlaceholder"))}" />
             <button type="submit" class="ytms-btn ytms-btn-accent" data-role="importBtn" title="${esc(t("YTMS.UI.ImportButton"))}">
               <i class="fa-solid fa-download"></i>
+            </button>
+            <button type="button" class="ytms-btn ytms-btn-accent" data-action="import-ripper" title="${esc(t("YTMS.UI.ImportRipper"))}">
+              <i class="fa-solid fa-file-import"></i>
             </button>
           </form>
           <div class="ytms-playlist-bar">
@@ -522,6 +526,9 @@ export class MiniPlayerUI {
         if (ok) await this.sync.deleteActivePlaylist();
         break;
       }
+      case "import-ripper":
+        await this._runRipperImport();
+        break;
       case "toggle-shuffle":
         await this.sync.toggleShuffle();
         break;
@@ -1150,6 +1157,80 @@ export class MiniPlayerUI {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-download"></i>';
     }
+  }
+
+  async _runRipperImport() {
+    if (!this.sync.canControl()) {
+      ui.notifications?.warn(t("YTMS.Notifications.NoPermission"));
+      return;
+    }
+    const selected = await this._promptRipperLists();
+    if (!selected?.length) return;
+
+    const res = await this.sync.importPlaylists(selected);
+    if (!res) return;
+    ui.notifications?.info(
+      res.added
+        ? t("YTMS.Notifications.ImportedRipper", { playlists: selected.length, count: res.added })
+        : t("YTMS.Notifications.ImportedRipperNothing")
+    );
+  }
+
+  /** Let the user pick among the widget's playlists found in this world and/or in an exported file. */
+  _promptRipperLists() {
+    const lists = readRipperWorldLists(t("YTMS.UI.RipperLibrary"));
+
+    const rowsHtml = (from) => lists
+      .slice(from)
+      .map((l, i) => {
+        const skipped = l.skipped ? ` — ${t("YTMS.UI.RipperSkipped", { count: l.skipped })}` : "";
+        return `
+          <label class="ytms-ripper-row">
+            <input type="checkbox" name="list" value="${from + i}" checked />
+            <span>${esc(l.name)} (${l.tracks.length})${esc(skipped)}</span>
+          </label>`;
+      })
+      .join("");
+
+    return foundry.applications.api.DialogV2.prompt({
+      window: { title: t("YTMS.UI.ImportRipper"), icon: "fa-solid fa-file-import" },
+      position: { width: 420 },
+      content: `
+        <div class="ytms-ripper-lists">${rowsHtml(0) || `<p>${esc(t("YTMS.UI.RipperNone"))}</p>`}</div>
+        <div class="form-group stacked">
+          <label>${esc(t("YTMS.UI.RipperFile"))}</label>
+          <input type="file" name="file" accept=".json,application/json" />
+        </div>`,
+      ok: {
+        label: t("YTMS.UI.ImportButton"),
+        icon: "fa-solid fa-download",
+        callback: (_ev, button) =>
+          [...button.form.querySelectorAll('[name="list"]:checked')].map((el) => lists[Number(el.value)])
+      },
+      render: (_ev, dialog) => {
+        const host = dialog.element.querySelector(".ytms-ripper-lists");
+        const fileInput = dialog.element.querySelector('[name="file"]');
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files[0];
+          if (!file) return;
+          let found = [];
+          try {
+            found = convertRipperPlaylists(JSON.parse(await file.text()));
+          } catch (err) {
+            console.warn(`[${MODULE_ID}] Unreadable playlists file:`, err);
+          }
+          if (!found.length) {
+            ui.notifications?.warn(t("YTMS.Notifications.RipperFileInvalid"));
+            return;
+          }
+          if (!lists.length) host.replaceChildren();
+          const from = lists.length;
+          lists.push(...found);
+          host.insertAdjacentHTML("beforeend", rowsHtml(from));
+        });
+      },
+      rejectClose: false
+    });
   }
 
   _renderPlaylists() {
