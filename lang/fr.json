@@ -35,6 +35,10 @@
       "EnableAnimations": {
         "Name": "Activer les animations",
         "Hint": "Active ou désactive les animations d'ouverture/réduction du thème sélectionné."
+      },
+      "ShowRipperImport": {
+        "Name": "Afficher l'import Youtube Player Widget",
+        "Hint": "Affiche dans l'onglet Playlists le bouton d'import depuis le module de theripper93. Décochez pour le masquer, par exemple une fois l'import terminé."
       }
     },
     "Keybindings": {

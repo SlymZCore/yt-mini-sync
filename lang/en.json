@@ -35,6 +35,10 @@
       "EnableAnimations": {
         "Name": "Enable animations",
         "Hint": "Toggles expand/collapse animations for the selected theme."
+      },
+      "ShowRipperImport": {
+        "Name": "Show Youtube Player Widget import",
+        "Hint": "Shows the button to import from theripper93's module in the Playlists tab. Untick to hide it, for example once your import is done."
       }
     },
     "Keybindings": {

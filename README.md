@@ -38,5 +38,6 @@ https://github.com/SlymZCore/yt-mini-sync/releases/latest/download/module.json
 - **Moteur de lecture** : `Auto` (sans pub prioritaire + repli No-Cookie), `Flux direct sans pub uniquement`, ou `YouTube No-Cookie uniquement`.
 - **Style du lecteur (thème & animation)** *(par joueur)* : `Classique`, `Arcane`, `Parchemin` ou `RSI Hologramme`.
 - **Activer les animations** *(par joueur)* : active ou désactive les animations d'ouverture/réduction.
+- **Afficher l'import Youtube Player Widget** : décochez pour masquer le bouton d'import de l'onglet **Playlists** (activé par défaut).
 - **Clé API YouTube Data v3** *(optionnel)* : améliore la rapidité et la fiabilité de la recherche et de l'import de playlists.
 - **Instance Piped/Invidious personnalisée** *(optionnel)* : URL d'une instance dédiée testée en priorité pour la recherche et la lecture sans pub.

@@ -97,6 +97,18 @@ Hooks.once("init", () => {
     default: true
   });
 
+  game.settings.register(MODULE_ID, "showRipperImport", {
+    name: "YTMS.Settings.ShowRipperImport.Name",
+    hint: "YTMS.Settings.ShowRipperImport.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => {
+      uiPlayer?._updateRipperImportVisibility();
+    }
+  });
+
   game.settings.register(MODULE_ID, "playbackState", {
     scope: "world",
     config: false,

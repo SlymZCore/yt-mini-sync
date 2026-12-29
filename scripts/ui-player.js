@@ -99,7 +99,7 @@ export class MiniPlayerUI {
             <button type="submit" class="ytms-btn ytms-btn-accent" data-role="importBtn" title="${esc(t("YTMS.UI.ImportButton"))}">
               <i class="fa-solid fa-download"></i>
             </button>
-            <button type="button" class="ytms-btn ytms-btn-accent" data-action="import-ripper" title="${esc(t("YTMS.UI.ImportRipper"))}">
+            <button type="button" class="ytms-btn ytms-btn-accent" data-action="import-ripper" data-role="ripperImportBtn" title="${esc(t("YTMS.UI.ImportRipper"))}">
               <i class="fa-solid fa-file-import"></i>
             </button>
           </form>
@@ -255,6 +255,7 @@ export class MiniPlayerUI {
     this._syncUIFromState();
     this._updateVolumeUI();
     this._applyTheme();
+    this._updateRipperImportVisibility();
     this._updateVideoVisibility();
     this._updateCollapsedUI();
     this._setActiveTab(this.uiState.activeTab || "search", false);
@@ -942,6 +943,11 @@ export class MiniPlayerUI {
     const btn = this.root.querySelector('[data-role="videoBtn"]');
     btn.classList.toggle("is-active", Boolean(this.uiState.showVideo));
     this.root.classList.toggle("ytms-has-video", show);
+  }
+
+  _updateRipperImportVisibility() {
+    const btn = this.root?.querySelector('[data-role="ripperImportBtn"]');
+    if (btn) btn.style.display = game.settings.get(MODULE_ID, "showRipperImport") ? "" : "none";
   }
 
   _setActiveTab(tab, persist = true) {
